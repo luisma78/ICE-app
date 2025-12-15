@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ICE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>ICE</h1>
+    <p class="subtitle">Trabajamos juntos para crecer día a día</p>
+
+    <button id="startBtn" onclick="start()">Comenzar evaluación</button>
+
+    <div id="app"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 420px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 5px;
+  color: #000;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.question {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.answer {
+  background-color: #e0e0e0;
+  color: #000;
+}
+
+.answer:hover {
+  background-color: #d0d0d0;
+}
+
+const questions = [
+  "Mi jefe me acompaña cuando me equivoco y busca ayudarme a mejorar.",
+  "Puedo expresar errores o problemas sin miedo a consecuencias.",
+  "La comunicación dentro del equipo es clara y directa.",
+  "Me entero de los problemas a tiempo y por mi jefe.",
+  "Siento que mi trabajo es valorado por la empresa."
+];
+
+let current = 0;
+
+function start() {
+  document.getElementById("startBtn").style.display = "none";
+  showQuestion();
+}
+
+function showQuestion() {
+  const app = document.getElementById("app");
+
+  if (current >= questions.length) {
+    app.innerHTML = `
+      <p class="question">Gracias por responder.</p>
+      <p>
+        Tu opinión es anónima y es fundamental tu honestidad absoluta
+        para que juntos, sigamos mejorando.
+      </p>
+    `;
+    return;
+  }
+
+  app.innerHTML = `
+    <div class="question">${questions[current]}</div>
+
+    <button class="answer" onclick="next()">Nunca</button>
+    <button class="answer" onclick="next()">A veces</button>
+    <button class="answer" onclick="next()">Casi siempre</button>
+    <button class="answer" onclick="next()">Siempre</button>
+  `;
+}
+
+function next() {
+  current++;
+  showQuestion();
+}
